@@ -1,13 +1,13 @@
 param(
-  [string]$Dir = "web/dist",
+  [string]$Dir = "r3f/dist",
   [switch]$Build
 )
-# Re-deploys ANY static output folder (web/dist, site/, dist/, out/, build/, etc.)
+# Re-deploys ANY static output folder (r3f/dist, web/dist, site/, dist/, etc.)
 # to the exact same live URL: https://interactup-open-stage.pages.dev
 $ErrorActionPreference = "Stop"
-if ($Build -or ($Dir -eq "web/dist" -and (Test-Path "web/package.json"))) {
-  Write-Host "Building React + Vite + Three.js app..." -ForegroundColor Yellow
-  Push-Location "web"
+if ($Build -or ($Dir -eq "r3f/dist" -and (Test-Path "r3f/package.json"))) {
+  Write-Host "Building full React Three Fiber app..." -ForegroundColor Yellow
+  Push-Location "r3f"
   npm run build
   Pop-Location
 }

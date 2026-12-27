@@ -239,8 +239,10 @@ def build_doc(args, out_path: Path):
         rr.font.color.rgb = RGBColor(0xF7, 0xF3, 0xEA)
 
     disclosures = [
-        ("Frontend Framework", "React 18 + Vite 6", "Component-driven SPA architecture, fast ES module bundling, code-split chunks (three, motion)"),
-        ("3D WebGL Engine", "Three.js (0.172) — Dual 3D Scenes", "Brushed obsidian & copper Acoustic Stage Globe (3-point lighting, 36 equalizer bars, scroll camera dive) + interactive 3D Voxel Streak Arena landmass with live minting & drag-orbit"),
+        ("Frontend Framework", "React 19.3 + Vite 8.4", "Full R3F cinema-grade SPA with three-compat.js Timer-backed Clock shim and code-split production bundle"),
+        ("3D Engine (Full R3F)", "Three.js 0.187 + React Three Fiber 9.8 + Drei 10.7 + Postprocessing 3.2", "Persistent fixed studio Canvas with offline RoomEnvironment PBR, MeshPhysicalMaterial (clearcoat + iridescence), ACESFilmic tone mapping, mipmapBlur Bloom, Vignette, 10,000 GPU GLSL wave particles, 6-chapter ScrollStory camera choreography, plus second R3F 3D Streak Arena viewport"),
+        ("Smooth Scroll & Motion", "Lenis 1.3.32 + GSAP 3.15.1 (ScrollTrigger) + Framer Motion 12", "Buttery Lenis scroll synced with ScrollTrigger, custom magnetic cursor, StageLoader intro, spring layoutId pills, AnimatePresence cross-fades & 3D TiltCards"),
+        ("3D Architecture Skill", "Kaushal830/3d-interactive-website-skill (installed locally)", "Followed full R3F kit architecture (SceneShell fail-safe boundary, SceneRig studio lighting, RoomEnvironment, input.js unified mouse/touch/tilt, CSS film grain overlay, QUALITY_BAR rubric)"),
         ("React Bits Component Suite", "14 React Bits-inspired Components (MIT patterns)", "SplitText, BlurText, DecryptedText, ShinyText, RotatingText, CountUp, ScrollVelocity, CircularText, ClickSpark, Magnet, SpotlightCard, TiltedCard, StarBorder, and magnifying bottom Dock"),
         ("3D Architecture Reference", "3d-web-experience SKILL (davila7/claude-code-templates)", "PBR lighting, purposeful 3D metaphors, scroll-driven camera depth, mobile quality scaling, WebGL fallback, and GPU disposal"),
         ("Data Grounding", "Official interactup.in Ecosystem Data", "Real 6,000+ members, 45+ campuses, 13 ecosystems, 6 pan-India Live Audit tracks, 7 College Benefits, Founder Aditya Govil, Mrs. Shweta Shukla fluency batches, megha@interactup.in & WhatsApp"),
