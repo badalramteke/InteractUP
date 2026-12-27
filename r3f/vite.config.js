@@ -16,6 +16,19 @@ export default defineConfig({
     outDir: 'dist',
     target: 'esnext',
     sourcemap: false,
-    chunkSizeWarningLimit: 1800
+    chunkSizeWarningLimit: 1800,
+    rollupOptions: {
+      output: {
+        // Split heavy 3D engine out of initial entry bundle for instant first paint!
+        manualChunks(id) {
+          if (id.includes('node_modules/three') || id.includes('@react-three') || id.includes('postprocessing')) {
+            return 'r3f-engine';
+          }
+          if (id.includes('node_modules/framer-motion') || id.includes('node_modules/gsap') || id.includes('node_modules/lenis')) {
+            return 'motion-kit';
+          }
+        }
+      }
+    }
   }
 });

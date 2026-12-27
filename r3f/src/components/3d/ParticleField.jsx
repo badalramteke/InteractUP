@@ -1,7 +1,7 @@
 ﻿import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { story } from './ScrollStory'
+import { story } from './storyState.js'
 import { DEFAULT_PRESET } from './presets'
 import { input } from './input'
 

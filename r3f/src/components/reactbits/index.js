@@ -17,3 +17,13 @@ export {
   StarBorder,
   Dock
 } from './InteractionBits.jsx';
+
+export {
+  GlareHover,
+  ChromaCard,
+  MagicBentoCard,
+  CardSwap,
+  ScrollStack,
+  AnimatedList,
+  MiniPulseBars
+} from './VisualCards.jsx';

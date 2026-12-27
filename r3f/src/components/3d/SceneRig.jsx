@@ -5,7 +5,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { EffectComposer, Bloom, Vignette, ChromaticAberration } from '@react-three/postprocessing'
 import * as THREE from 'three'
 import { DEFAULT_PRESET } from './presets'
-import { story } from './ScrollStory'
+import { story } from './storyState.js'
 import { input, InputBridge } from './input'
 
 /**
@@ -157,8 +157,8 @@ export default function SceneRig({
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
   }, [])
-  // Adaptive quality: if frames drop, PerformanceMonitor lowers the pixel ratio.
-  const [dpr, setDpr] = useState([1, 2])
+  // Adaptive quality capped at 1.5 DPR for crisp 60fps across laptops & phones
+  const [dpr, setDpr] = useState([1, 1.5])
   const chroma = useMemo(() => new THREE.Vector2(preset.fx.chroma, preset.fx.chroma), [preset])
   const bloomOn = preset.bloom.enabled
   const floorY = preset.stage === 'pedestal' ? -1.7 : -2.2
@@ -210,18 +210,19 @@ export default function SceneRig({
         {children}
         <ContactShadows
           position={[0, floorY, 0]}
-          opacity={preset.css.bg === '#e9e3da' ? 0.35 : 0.55}
-          scale={12}
-          blur={2.6}
+          opacity={preset.css.bg === '#e9e3da' ? 0.35 : 0.48}
+          scale={11}
+          blur={2.4}
           far={4}
-          resolution={512}
+          resolution={256}
+          frames={1}
           color="#000000"
         />
       </Suspense>
-      <PerformanceMonitor onDecline={() => setDpr([0.75, 1.25])} flipflops={3} onFallback={() => setDpr([0.75, 1])} />
+      <PerformanceMonitor onDecline={() => setDpr([0.75, 1.1])} flipflops={2} onFallback={() => setDpr([0.75, 1])} />
       {/* Pass rig={false} when <ScrollStory /> owns the camera. */}
       {rig && <DampedCameraRig basePosition={cameraPosition} />}
-      <EffectComposer multisampling={narrow ? 0 : 4}>{effects}</EffectComposer>
+      <EffectComposer multisampling={0}>{effects}</EffectComposer>
     </Canvas>
   )
 }

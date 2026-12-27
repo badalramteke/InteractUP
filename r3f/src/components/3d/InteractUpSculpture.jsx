@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { story } from './ScrollStory';
+import { story } from './storyState.js';
 import { input } from './input';
 
 export default function InteractUpSculpture({ isPaused = false, pulseSignal = 0 }) {
@@ -140,7 +140,9 @@ export default function InteractUpSculpture({ isPaused = false, pulseSignal = 0 
 
     const root = rootRef.current;
     if (root) {
-      root.position.lerp(story.object.position, damp);
+      root.position.x = THREE.MathUtils.lerp(root.position.x, story.object.position.x, damp);
+      root.position.y = THREE.MathUtils.lerp(root.position.y, story.object.position.y, damp);
+      root.position.z = THREE.MathUtils.lerp(root.position.z, story.object.position.z, damp);
       const s = story.object.scale * (1 + burstRef.current * 0.09);
       root.scale.setScalar(THREE.MathUtils.lerp(root.scale.x, s, damp));
       root.rotation.y = THREE.MathUtils.lerp(root.rotation.y, story.object.rotation.y + input.x * 0.35, damp);

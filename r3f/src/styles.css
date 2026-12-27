@@ -1150,3 +1150,303 @@ body::after {
   font-family: var(--font-mono);
   font-size: 0.85rem;
 }
+
+/* ================================================================
+   INSTANT AURORA BACKDROP + REACT BITS VISUAL CARD COMPONENTS
+   (ChromaCard, MagicBentoCard, CardSwap, ScrollStack, AnimatedList,
+    GlareHover, MiniPulseBars)
+   ================================================================ */
+.hero-css-aurora {
+  background:
+    radial-gradient(620px circle at 76% 36%, rgba(255, 138, 43, 0.24), transparent 55%),
+    radial-gradient(520px circle at 18% 72%, rgba(24, 224, 180, 0.14), transparent 58%),
+    radial-gradient(460px circle at 52% 10%, rgba(255, 77, 90, 0.12), transparent 60%),
+    #050505;
+}
+
+/* Lighter blur across cards for silky 60fps */
+.glass-panel {
+  backdrop-filter: blur(10px) !important;
+}
+
+/* MiniPulseBars animated visual telemetry */
+.mini-pulse-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 30px;
+  margin-top: 8px;
+}
+.mini-bar {
+  flex: 1;
+  min-width: 4px;
+  height: 100%;
+  border-radius: 4px 4px 2px 2px;
+  transform-origin: bottom center;
+  opacity: 0.9;
+}
+
+/* Hero MagicBento KPI Row */
+.hero-bento-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 780px;
+}
+.hero-kpi { padding: 16px 18px; }
+.hero-kpi strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  font-weight: 800;
+  color: var(--ivory);
+  margin-top: 2px;
+}
+
+/* MagicBentoCard */
+.rb-magic-bento {
+  position: relative;
+  overflow: hidden;
+  background: rgba(16, 18, 26, 0.72);
+  border: 1px solid rgba(247, 243, 234, 0.13);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+.rb-magic-bento:hover { border-color: color-mix(in srgb, var(--bento-accent, #FF8A2B) 55%, transparent); }
+.rb-magic-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(280px circle at var(--bx, 50%) var(--by, 50%), color-mix(in srgb, var(--bento-accent, #FF8A2B) 26%, transparent), transparent 65%);
+}
+.rb-magic-bento:hover .rb-magic-glow { opacity: 1; }
+.rb-magic-content { position: relative; z-index: 1; }
+
+/* GlareHover */
+.rb-glare { position: relative; overflow: hidden; }
+.rb-glare-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateX(-120%) skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  transition: transform 0.65s ease;
+}
+.rb-glare:hover .rb-glare-sweep { transform: translateX(130%) skewX(-22deg); }
+
+/* ChromaCard (13 Ecosystems) */
+.rb-chroma-card {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(220px circle at 100% 0%, color-mix(in srgb, var(--chroma, #FF8A2B) 18%, transparent), transparent 62%),
+    rgba(16, 18, 26, 0.8);
+  border: 1px solid rgba(247, 243, 234, 0.11);
+  padding: 22px;
+  cursor: pointer;
+  transition: border-color 0.24s ease;
+}
+.rb-chroma-card:hover {
+  border-color: color-mix(in srgb, var(--chroma, #FF8A2B) 65%, transparent);
+}
+.rb-chroma-spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(260px circle at var(--cx, 50%) var(--cy, 50%), color-mix(in srgb, var(--chroma, #FF8A2B) 26%, transparent), transparent 65%);
+}
+.rb-chroma-card:hover .rb-chroma-spot { opacity: 1; }
+.rb-chroma-body { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; gap: 10px; }
+.rb-chroma-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rb-chroma-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--chroma, #FF8A2B);
+  background: color-mix(in srgb, var(--chroma, #FF8A2B) 16%, rgba(10, 11, 15, 0.9));
+  border: 1px solid color-mix(in srgb, var(--chroma, #FF8A2B) 38%, transparent);
+  flex-shrink: 0;
+}
+.rb-chroma-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--chroma, #FF8A2B);
+  background: color-mix(in srgb, var(--chroma, #FF8A2B) 14%, transparent);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.rb-chroma-card h3 { font-size: 1.24rem; margin: 4px 0 0; }
+.rb-chroma-card p { margin: 0; color: var(--muted); font-size: 0.9rem; flex: 1; }
+.rb-chroma-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(247, 243, 234, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.rb-chroma-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--chroma, #FF8A2B);
+  box-shadow: 0 0 10px var(--chroma, #FF8A2B);
+}
+
+/* CardSwap 3D Stacked Deck (Live Audits) */
+.cardswap-section-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 44px;
+  align-items: center;
+}
+.cardswap-copy h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); margin-bottom: 14px; }
+.audit-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.kpi-mini-card { padding: 16px; }
+.kpi-mini-card strong { display: block; font-family: var(--font-display); font-size: 1.35rem; margin-top: 2px; }
+
+.rb-cardswap-wrap { display: flex; flex-direction: column; gap: 18px; }
+.rb-cardswap-stage {
+  position: relative;
+  height: 360px;
+  margin-top: 38px;
+}
+.rb-cardswap-slot {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.rb-cardswap-slot.is-front { cursor: default; }
+.swap-proj-card {
+  height: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(247, 243, 234, 0.16);
+  background: #12151F;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+}
+.swap-proj-card.is-active {
+  border-color: color-mix(in srgb, var(--swap-accent, #FF8A2B) 55%, rgba(247, 243, 234, 0.2));
+}
+.swap-card-inner {
+  height: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  background: radial-gradient(360px circle at 92% 10%, color-mix(in srgb, var(--swap-accent, #FF8A2B) 20%, transparent), transparent 60%);
+}
+.swap-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.swap-card-inner h3 { font-size: clamp(1.5rem, 2.8vw, 2rem); margin: 0; }
+.swap-card-inner p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+.swap-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+.swap-card-foot .mini-pulse-bars { width: 120px; margin-top: 0; height: 22px; }
+
+.rb-cardswap-controls { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.swap-nav-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--line-strong); background: rgba(16, 18, 26, 0.85);
+  color: var(--ivory); display: grid; place-items: center; cursor: pointer;
+}
+.swap-nav-btn:hover { background: var(--amber); color: #050505; border-color: var(--amber); }
+.swap-dots { display: flex; gap: 8px; }
+.swap-dot { width: 9px; height: 9px; border-radius: 999px; border: 0; padding: 0; background: rgba(247, 243, 234, 0.25); cursor: pointer; transition: all 0.22s ease; }
+.swap-dot.is-active { width: 26px; background: var(--amber); }
+
+/* ScrollStack Sticky Depth-Scaling Cards (7 College Benefits) */
+.rb-stack-container {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  padding-bottom: 36px;
+}
+.rb-stack-slot {
+  position: sticky;
+}
+.rb-stack-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(300px circle at 0% 50%, color-mix(in srgb, var(--stack-accent, #FF8A2B) 18%, transparent), transparent 62%),
+    #11131C;
+  border: 1px solid color-mix(in srgb, var(--stack-accent, #FF8A2B) 36%, rgba(247, 243, 234, 0.14));
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+  transform-origin: center top;
+}
+.rb-stack-left { display: flex; align-items: center; gap: 20px; min-width: 240px; }
+.rb-stack-num { font-family: var(--font-serif); font-style: italic; font-size: 3rem; line-height: 1; color: var(--stack-accent, #FF8A2B); }
+.rb-stack-left h3 { font-size: clamp(1.25rem, 2.2vw, 1.7rem); margin-top: 4px; }
+.rb-stack-right { max-width: 480px; display: grid; gap: 10px; }
+.rb-stack-right p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+.rb-stack-chip {
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--stack-accent, #FF8A2B) 16%, transparent);
+  color: var(--stack-accent, #FF8A2B);
+}
+
+/* AnimatedList (Announcements) */
+.rb-anim-list { display: grid; gap: 14px; }
+.rb-anim-item {
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(247, 243, 234, 0.11);
+  background: rgba(16, 18, 26, 0.78);
+  padding: 20px 22px;
+  transition: border-color 0.22s ease, transform 0.22s ease, background-color 0.22s ease;
+}
+.rb-anim-item.is-active {
+  border-color: rgba(255, 138, 43, 0.55);
+  background: rgba(255, 138, 43, 0.08);
+  transform: translateX(6px);
+}
+.announce-row-card h3 { font-size: 1.18rem; margin: 10px 0 6px; }
+.announce-row-card p { margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; }
+
+.arena-loading-card {
+  padding: 56px 24px;
+  text-align: center;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--line-strong);
+  background: rgba(16, 18, 26, 0.65);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 980px) {
+  .cardswap-section-grid { grid-template-columns: 1fr; }
+  .hero-bento-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rb-cardswap-stage { height: 390px; }
+}
+@media (max-width: 580px) {
+  .audit-kpi-row { grid-template-columns: 1fr; }
+  .rb-cardswap-stage { height: 420px; }
+  .rb-stack-slot { position: relative; top: auto !important; }
+}
