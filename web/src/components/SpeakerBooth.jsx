@@ -356,12 +356,26 @@ export default function SpeakerBooth() {
             </div>
 
             <div className="next-drill">
-              <span className="mono-label">RECOMMENDED NEXT DRILL</span>
-              <p>
-                {result
-                  ? result.nextDrill
-                  : 'Join a weekly InteractUp Connect Circle for live peer feedback on pacing, pauses, and storytelling hooks.'}
-              </p>
+              <div className="next-drill-row">
+                <div>
+                  <span className="mono-label">RECOMMENDED NEXT DRILL</span>
+                  <p>
+                    {result
+                      ? result.nextDrill
+                      : 'Join a weekly InteractUp Connect Circle for live peer feedback on pacing, pauses, and storytelling hooks.'}
+                  </p>
+                </div>
+                {result && (
+                  <a
+                    className="btn btn-outline btn-sm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={`https://wa.me/?text=${encodeURIComponent(`I just scored ${result.score}/100 (${result.wpm} WPM, ${result.fillers} fillers) in the InteractUp 30-Second Speaker Booth! Try it: https://interactup-open-stage.pages.dev/#speaker-booth`)}`}
+                  >
+                    Share on WhatsApp
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>

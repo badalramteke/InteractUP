@@ -59,23 +59,23 @@ export default function TourModal({ isOpen, onClose }) {
         </div>
         <ol className="tour-list">
           <li>
-            <strong>1. Real Three.js 3D Hero Stage + Audience Color Morph</strong>
-            <p>Move your cursor across the WebGL acoustic globe, orbiting signal rings, and pulsing 3D equalizer bars. Switch audience pills to morph the 3D scene color &amp; energy live.</p>
+            <strong>1. Dual Three.js 3D Experiences + 14 React Bits Components</strong>
+            <p>Brushed obsidian/copper 3D Acoustic Stage Globe (scroll dives into it!) plus an interactive 3D Voxel Streak Arena landmass, powered by SplitText, BlurText, DecryptedText, RotatingText, ScrollVelocity, SpotlightCard, TiltedCard, Magnet, ClickSpark, StarBorder, CircularText, and Floating Dock.</p>
           </li>
           <li>
-            <strong>2. GSAP ScrollTrigger + Framer Motion Spring Physics</strong>
-            <p>Notice the top scroll laser bar, hero entrance choreography, magnetic shared-layout sliding tab pills, and 3D perspective tilt cards with cursor spotlight sheen.</p>
-            <button type="button" className="btn-link" onClick={() => jump('audiences')}>Jump to Audiences →</button>
+            <strong>2. Real interactup.in Content &amp; 13 Ecosystems</strong>
+            <p>Filter all 13 official ecosystems and inspect 6 pan-India Live Project &amp; Audit tracks (Mystery, Fixed Asset, Stock Audits &amp; Market Research).</p>
+            <button type="button" className="btn-link" onClick={() => jump('ecosystems')}>Jump to 13 Ecosystems →</button>
           </li>
           <li>
-            <strong>3. Live 30-Second Speaker Booth</strong>
-            <p>Speak with your mic (Web Speech API) or click <em>Run Sample Pitch</em> for instant WPM pacing, filler-word X-ray highlighting, and an animated clarity score ring.</p>
-            <button type="button" className="btn-link" onClick={() => jump('speaker-booth')}>Jump to Speaker Booth →</button>
+            <strong>3. Live 30s Speaker Booth + 3D Streak Arena &amp; Cert Verifier</strong>
+            <p>Test the live mic or 1-click sample pitch with WhatsApp score sharing, mint permanent 3D blocks, and verify <code>IU-CERT-2026-0001</code>.</p>
+            <button type="button" className="btn-link" onClick={() => jump('streak-arena')}>Jump to 3D Arena →</button>
           </li>
           <li>
-            <strong>4. Filterable Flagships &amp; Animated India Hub Map</strong>
-            <p>Filter STRAT-X, New Delhi Immersion, Connect Circles &amp; Nexus, then inspect city hubs across India’s 45+ campus chapter network.</p>
-            <button type="button" className="btn-link" onClick={() => jump('network')}>Jump to Campus Map →</button>
+            <strong>4. Circle Matcher Quiz &amp; Viral LinkedIn Post Builder</strong>
+            <p>Actionable utilities turning every visitor into a member, chapter partner, or brand collaborator.</p>
+            <button type="button" className="btn-link" onClick={() => jump('circle-quiz')}>Jump to Action Tools →</button>
           </li>
         </ol>
         <form method="dialog" className="form-actions">

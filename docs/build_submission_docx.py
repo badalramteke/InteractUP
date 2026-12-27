@@ -240,7 +240,10 @@ def build_doc(args, out_path: Path):
 
     disclosures = [
         ("Frontend Framework", "React 18 + Vite 6", "Component-driven SPA architecture, fast ES module bundling, code-split chunks (three, motion)"),
-        ("3D WebGL Engine", "Three.js (0.172)", "Interactive 3D geodesic core, 3 orbital acoustic signal rings, 32 pulsing equalizer monoliths, 260-node Fibonacci particle constellation, damped camera parallax, live audience color morphing"),
+        ("3D WebGL Engine", "Three.js (0.172) — Dual 3D Scenes", "Brushed obsidian & copper Acoustic Stage Globe (3-point lighting, 36 equalizer bars, scroll camera dive) + interactive 3D Voxel Streak Arena landmass with live minting & drag-orbit"),
+        ("React Bits Component Suite", "14 React Bits-inspired Components (MIT patterns)", "SplitText, BlurText, DecryptedText, ShinyText, RotatingText, CountUp, ScrollVelocity, CircularText, ClickSpark, Magnet, SpotlightCard, TiltedCard, StarBorder, and magnifying bottom Dock"),
+        ("3D Architecture Reference", "3d-web-experience SKILL (davila7/claude-code-templates)", "PBR lighting, purposeful 3D metaphors, scroll-driven camera depth, mobile quality scaling, WebGL fallback, and GPU disposal"),
+        ("Data Grounding", "Official interactup.in Ecosystem Data", "Real 6,000+ members, 45+ campuses, 13 ecosystems, 6 pan-India Live Audit tracks, 7 College Benefits, Founder Aditya Govil, Mrs. Shweta Shukla fluency batches, megha@interactup.in & WhatsApp"),
         ("Scroll & Motion", "GSAP 3 (ScrollTrigger) + Framer Motion 12", "Cinematic hero stagger, scroll-progress laser bar, ScrollTrigger reveals, spring-physics layoutId sliding pills/underlines, AnimatePresence transitions, 3D perspective TiltCards"),
         ("Icons & UI", "Lucide React + Native HTML5 <dialog>", "Crisp vector iconography, accessible modal focus/scroll containment with progressive Safari closedby fallback"),
         ("Browser Speech API", "Web Speech API (SpeechRecognition, en-IN)", "Optional live voice transcription for the 30-Second Speaker Booth with instant sample-pitch fallback & animated SVG score ring"),

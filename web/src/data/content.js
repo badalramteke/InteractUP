@@ -1,174 +1,193 @@
+// 100% Authentic InteractUp Data sourced directly from https://interactup.in/
+
+export const IU_LINKS = {
+  website: 'https://interactup.in/',
+  whatsappGroup: 'https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0',
+  whatsappDirect: 'https://wa.me/918383848516',
+  whatsappVolunteer:
+    'https://wa.me/918383848516?text=I%20want%20to%20volunteer%20for%20the%20NGO%2C%20please%20let%20me%20know%20if%20there%20is%20any%20space%20and%20also%20let%20me%20know%20Round%201%20of%20selection%20process.',
+  linkedin: 'https://www.linkedin.com/company/interactup/',
+  instagram: 'https://www.instagram.com/interactup/',
+  email: 'mailto:megha@interactup.in',
+  emailText: 'megha@interactup.in',
+  phone: '+91 83838 48516'
+};
+
 export const AUDIENCE_KEYS = ['student', 'college', 'brand', 'community'];
 
 export const AUDIENCES = {
   student: {
     key: 'student',
     index: '01',
-    shortLabel: 'Students & Pros',
-    tabLabel: 'Students & Young Pros',
-    pill: 'For Students & Young Professionals',
+    shortLabel: 'Students',
+    tabLabel: 'Students (All Streams)',
+    pill: '100% Free • Engineering · Medical · Law · Mgmt · Arts',
     accentVar: 'amber',
     accentHex: 0xff8a2b,
-    heroTitleBefore: 'Where shy voices turn into ',
-    heroTitleAccent: 'national stages.',
-    heroSubtitle:
-      'Practice impromptu speaking in our free 30s Speaker Booth, join weekly Connect Circles, and graduate to live corporate sprints and STRAT-X national finals.',
-    primaryCta: 'Try the 30s Speaker Booth',
+    heroSub:
+      'A 100% free global public speaking & leadership community across 6,000+ members and 45+ campuses—conquer stage fear, solve real case leagues, and execute live industry projects.',
+    primaryCta: 'Enter 30s Speaker Booth',
     primaryMode: 'booth',
-    secondaryCta: 'Explore Flagships',
-    secondaryHref: '#programs',
-    metrics: [
-      ['Campus Chapters', '45+'],
-      ['Active Speakers', '5,000+'],
-      ['City Hubs', '12+'],
-      ['Speaker Booth', 'Free']
-    ],
-    cardTitle: 'Lose stage fear. Gain proof of execution.',
+    secondaryCta: 'Find Your Circle Quiz',
+    secondaryHref: '#circle-quiz',
+    cardTitle: 'Leadership, Careers & Real Execution',
     cardDesc:
-      'Move beyond passive webinars. Practice impromptu JAMs, turncoat debates, and mock press drills inside supportive weekly cohorts—then graduate to live market audits and national strategy finals.',
+      'Move past passive webinars. Join weekly Fluency Batches (capped at 4 people per batch with Mrs. Shweta Shukla), solve 400+ business casing outlines, and earn verified IU-CERT credentials.',
     checklist: [
-      'Free 30-Second Speaker Booth with instant pace & filler diagnostics',
-      'Weekly fluency batches & peer-led Connect Circles across cities',
-      'Verified live projects, STRAT-X certificates & mentor feedback',
-      'Portfolio-ready case work that stands out in placement interviews'
+      'Free 30-Second Speaker Booth with live WPM, fluency & filler-word X-ray',
+      'Weekly Fluency & Turncoat debate batches — zero fees, zero gatekeeping',
+      '400+ business casing outlines solved & 300+ students beat stage anxiety',
+      'Live projects, internships, freelancing pathways & LinkedIn branding'
     ],
     bento: [
-      { k: 'Avg. WPM Goal', v: '135–155', s: 'Measured live in-browser', tone: 'accent' },
-      { k: 'Practice Format', v: 'JAM · Debate', s: 'Turncoat, Mock Press & Storytelling', tone: 'neutral' }
+      { k: 'Community', v: '6,000+', s: 'Active members pan-India', tone: 'accent' },
+      { k: 'Fluency Cap', v: '4 / Batch', s: 'Intensive diagnostics', tone: 'neutral' }
     ],
-    trackTitle: 'Student Spotlight Track',
-    trackSteps: ['1. Speaker Booth', '→', '2. Connect Circle', '→', '3. STRAT-X Finals'],
-    cardPrimaryCta: 'Practice Now (Free)',
+    trackTitle: 'Your Free Growth Track',
+    trackSteps: ['Speaker Booth', '→', 'Connect Circle', '→', '3D Streak Arena'],
+    cardPrimaryCta: 'Launch Speaker Booth',
     cardPrimaryHref: '#speaker-booth',
-    cardSecondaryCta: 'Join a Weekly Batch'
+    cardSecondaryCta: 'Join Official WhatsApp',
+    cardSecondaryExternal: IU_LINKS.whatsappGroup
   },
   college: {
     key: 'college',
     index: '02',
-    shortLabel: 'Colleges & Institutions',
-    tabLabel: 'Colleges & Institutions',
-    pill: 'For Colleges & Educational Institutions',
+    shortLabel: 'Colleges',
+    tabLabel: 'Colleges & Universities',
+    pill: '45+ Campus Chapters • Official Institutional Partnerships',
     accentVar: 'mint',
-    accentHex: 0x2ce5a7,
-    heroTitleBefore: 'Turn every campus into a ',
-    heroTitleAccent: 'leadership arena.',
-    heroSubtitle:
-      'Launch an official InteractUp Campus Chapter or bring a multi-day University Immersion Program to New Delhi—measurable confidence, live audits, and placement readiness.',
-    primaryCta: 'Launch a Campus Chapter',
+    accentHex: 0x18e0b4,
+    heroSub:
+      'Launch an official InteractUp College Chapter—unlock structured competitions, student-support R&D, campus live projects, curated internships, New Delhi Immersion & global delegations.',
+    primaryCta: 'Open a College Collab',
     primaryMode: 'college',
-    secondaryCta: 'See Immersion Hub',
-    secondaryHref: '#network',
-    metrics: [
-      ['Partner Campuses', '45+'],
-      ['Immersion Hub', 'New Delhi'],
-      ['Disciplines', 'MBA·Engg·Law'],
-      ['Evaluation', 'Scorecard']
-    ],
-    cardTitle: 'Turn campus clubs into placement-ready powerhouses.',
+    secondaryCta: 'See 7 Chapter Benefits',
+    secondaryHref: '#college-benefits',
+    cardTitle: 'Launch an Official InteractUp College Chapter',
     cardDesc:
-      'Launch an official InteractUp Campus Chapter or bring a multi-day University Immersion Program to New Delhi—combining experiential pedagogy, market sprints, mind games, and behavioral evaluation.',
+      'Partner with our National Core Committees to bring measurable campus visibility, experiential New Delhi Immersion Programs, and international delegation seats straight to your students.',
     checklist: [
-      'Turnkey 45+ campus chapter playbook with trained student leads',
-      'New Delhi University Immersion: industry visits, simulations & demo days',
-      'Measurable cohort communication & confidence baseline scorecards',
-      'Cross-discipline cohorts across MBA, engineering, law & liberal arts'
+      'Campus Competitions: soft skills, debates, leadership across every stream',
+      'R&D Integration: co-deploy tested student-support & fluency workflows',
+      'Campus Live Projects & Curated Internships aligned to term schedules',
+      'New Delhi University Immersion + InteractUp International delegations'
     ],
     bento: [
-      { k: 'Partner Network', v: '45+ Campuses', s: 'Pan-India universities & colleges', tone: 'mint' },
-      { k: 'Flagship Hub', v: 'New Delhi', s: 'Experiential immersion cohorts', tone: 'neutral' }
+      { k: 'Partner Network', v: '45+ Campuses', s: 'Across India & Tier-2/3 hubs', tone: 'mint' },
+      { k: 'Immersion Flagship', v: 'New Delhi', s: 'Pedagogy · Sprints · Mind Games', tone: 'neutral' }
     ],
-    trackTitle: 'Institutional Outcomes',
-    trackSteps: ['Higher Placement Readiness', '·', 'National Visibility', '·', 'Faculty Co-Hosting'],
-    cardPrimaryCta: 'Launch a Campus Chapter',
+    trackTitle: 'Institutional Impact',
+    trackSteps: ['Competitions', '·', 'Live Audits', '·', 'Global Delegations'],
+    cardPrimaryCta: 'Request Chapter Details',
     cardPrimaryModal: 'college',
-    cardSecondaryCta: 'See Immersion Edition',
-    cardSecondaryHref: '#programs'
+    cardSecondaryCta: 'Email megha@interactup.in',
+    cardSecondaryExternal: IU_LINKS.email
   },
   brand: {
     key: 'brand',
     index: '03',
-    shortLabel: 'Companies & Brands',
-    tabLabel: 'Companies & Brands',
-    pill: 'For Companies, Brands & Partners',
+    shortLabel: 'Brands & Audits',
+    tabLabel: 'Companies, Brands & Audits',
+    pill: 'Pan-India Execution • 45+ Cities Multidisciplinary Cohorts',
     accentVar: 'coral',
     accentHex: 0xff4d5a,
-    heroTitleBefore: 'Co-create challenges with India’s ',
-    heroTitleAccent: 'boldest minds.',
-    heroSubtitle:
-      'Swap static campus posters for STRAT-X live case briefs, Gen-Z field audits across 45+ campuses, and Nexus hackathon sprints judged by your leadership.',
-    primaryCta: 'Partner on a Challenge',
+    heroSub:
+      'Deploy vetted multidisciplinary cohorts across 45+ Indian cities for Mystery Audits, Fixed Asset Audits, Stock Audits, Youth Research, Campus Activations & branded competitions.',
+    primaryCta: 'Collaborate on a Live Project',
     primaryMode: 'brand',
-    secondaryCta: 'Inspect National Reach',
-    secondaryHref: '#network',
-    metrics: [
-      ['Campus Reach', '45+'],
-      ['City Pulse Hubs', '12+'],
-      ['Execution Model', 'Live Briefs'],
-      ['Talent Signal', 'Pre-Vetted']
-    ],
-    cardTitle: 'Tap authentic Gen-Z insight & battle-tested talent.',
+    secondaryCta: 'Explore Audit Tracks',
+    secondaryHref: '#live-projects',
+    cardTitle: 'Pan-India Field Audits & Branded Competitions',
     cardDesc:
-      'Skip stale campus banners. Co-design real-world case briefs inside STRAT-X, sponsor Nexus build sprints, run field audits across 45+ campuses, and meet articulate builders who already know how to execute.',
+      'Skip generic campus ads. Our National Core Committees execute on-ground store audits, primary youth surveys, product launches, and flagship case competitions like STRAT-X.',
     checklist: [
-      'Co-branded national challenges (STRAT-X & Nexus Hackathon tracks)',
-      'Rapid campus market research & Gen-Z behavioral field audits',
-      'Direct access to pre-vetted speakers, strategists & student leads',
-      'High-trust CSR / youth skill-building impact under an active NGO'
+      'Mystery Audits: branch service-quality checks & CX compliance reports',
+      'Fixed Asset & Stock Audits: physical verification & tagging across cities',
+      'Pan-India Youth Research & primary field surveys in Metro + Tier-2/3 hubs',
+      'Custom corporate case leagues, campus launches & hiring juries'
     ],
     bento: [
-      { k: 'Execution Model', v: 'Live Briefs', s: 'Real sprints, zero fluff decks', tone: 'coral' },
-      { k: 'Engagement', v: '12+ Hubs', s: 'Metro & Tier-2 youth pulse', tone: 'neutral' }
+      { k: 'Field Reach', v: '45+ Cities', s: 'Delhi, Mumbai, BLR, Pune, Kolkata+', tone: 'coral' },
+      { k: 'Execution', v: '6 Tracks', s: 'Audits, Research & Branded Leagues', tone: 'neutral' }
     ],
-    trackTitle: 'Partnership Formats',
-    trackSteps: ['Case Sponsor', '·', 'Campus Audit', '·', 'Hiring Jury'],
-    cardPrimaryCta: 'Partner on a Challenge',
+    trackTitle: 'Partnership Flow',
+    trackSteps: ['Brief Scope', '·', 'Pan-India Cohort', '·', 'Audited Report'],
+    cardPrimaryCta: 'Book Brand / Audit Call',
     cardPrimaryModal: 'brand',
-    cardSecondaryCta: 'Explore Reach Map',
-    cardSecondaryHref: '#network'
+    cardSecondaryCta: 'Chat on WhatsApp',
+    cardSecondaryExternal: IU_LINKS.whatsappDirect
   },
   community: {
     key: 'community',
     index: '04',
-    shortLabel: 'Communities & Founders',
-    tabLabel: 'Communities & Founders',
-    pill: 'For Communities, Participants & Founders',
+    shortLabel: 'Professionals & Founders',
+    tabLabel: 'Working Pros & Founders',
+    pill: 'Domain Circles • Startup Lab • Global Meets',
     accentVar: 'ivory',
-    accentHex: 0xffd180,
-    heroTitleBefore: 'Build your circle. Test your ',
-    heroTitleAccent: 'boldest pitch.',
-    heroSubtitle:
-      'Low-ego Connect Circles, weekend mixers, mock pitch roasts, and pan-India hackathon stages where students, creators, and aspiring founders grow together.',
-    primaryCta: 'Host or Join a Circle',
+    accentHex: 0xf4c46b,
+    heroSub:
+      'Connect across Engineering, Medical, Law, Management, and Finance—pitch MVPs inside the Start-Up Group, co-create in Blueprint Syndicate, and beat isolation inside Connect Circles.',
+    primaryCta: 'Explore Startup Launchpad',
     primaryMode: 'community',
-    secondaryCta: 'See Member Journey',
-    secondaryHref: '#journey',
-    metrics: [
-      ['City Hubs', '12+'],
-      ['Circle Format', 'Hybrid'],
-      ['Flagships', 'STRAT-X·Nexus'],
-      ['Community Vibe', 'Low-Ego']
-    ],
-    cardTitle: 'Build your circle. Test your boldest pitch.',
+    secondaryCta: 'See 13 Ecosystems',
+    secondaryHref: '#ecosystems',
+    cardTitle: 'Domain Circles, Co-Founders & Authentic Growth',
     cardDesc:
-      'Connect Circles bring together curious builders, storytellers, and aspiring founders for low-ego feedback, weekend wellness mixers, mock pitch roasts, and Founder’s Office collaboration sprints.',
+      'Zero transactional card-swapping—just real peer ownership. From weekend Connect Circles in Bengaluru & Delhi NCR to funding expos, MVP testing, and invite-only Mind Nutrients teaching AI & valuations.',
     checklist: [
-      'Curated online & offline Connect Circles in Bengaluru, Delhi NCR, Mumbai & more',
-      'Safe, structured pitch testing before investor or hackathon demo days',
-      'Cross-city event collaborations & open speaker swaps',
-      'Pathways into core committee, strategy & content-builder roles'
+      'InteractUp Professionals: cross-industry meetups, referrals & transitions',
+      'Start-Up Group & Blueprint Syndicate: co-founder match, MVP & pitch testing',
+      'Mind Nutrients (6–7/batch): teach & master AI tools, valuations & strategy',
+      'Connect Circle & InteractUp International monthly cross-border summits'
     ],
     bento: [
-      { k: 'Core Spirit', v: 'Low-Ego', s: 'Candid peer growth circles', tone: 'ivory' },
-      { k: 'Demo Days', v: 'STRAT-X · Nexus', s: 'Idea → Prototype → Stage', tone: 'neutral' }
+      { k: 'Ecosystems', v: '13+ Hubs', s: 'All under one free roof', tone: 'ivory' },
+      { k: 'Culture', v: 'Low-Ego', s: 'Peer ownership & real friends', tone: 'neutral' }
     ],
-    trackTitle: 'Ideal For',
-    trackSteps: ['First-Time Founders', '·', 'Club Leads', '·', 'Creators'],
-    cardPrimaryCta: 'Host or Join a Circle',
+    trackTitle: 'Founder & Pro Pathways',
+    trackSteps: ['Blueprint Lab', '·', 'Start-Up Group', '·', 'Global Meets'],
+    cardPrimaryCta: 'Join Builder Ecosystem',
     cardPrimaryModal: 'community',
-    cardSecondaryCta: 'See Member Roadmap',
-    cardSecondaryHref: '#journey'
+    cardSecondaryCta: 'Volunteer for NCC',
+    cardSecondaryExternal: IU_LINKS.whatsappVolunteer
   }
 };
+
+export const ECOSYSTEMS = [
+  { id: 'core', cat: 'soft', tag: 'Mock Interviews & Contests', title: 'Core Student Community', desc: 'Mock interviews, national speaking competitions, and peer learning across every academic stream to build real-world confidence.' },
+  { id: 'fluency', cat: 'soft', tag: 'Soft & Interpersonal Skills', title: 'Fluency & Weekend Sessions', desc: 'Weekly certified fluency batches, impromptu debates, and interpersonal skill circles designed to eliminate stage fear—100% free.' },
+  { id: 'theatre', cat: 'soft', tag: 'Stage Acting & Expression', title: 'Theatre Group', desc: 'Expressive stage acting, storytelling, and scriptwriting collectives that build vocal projection and natural stage presence.' },
+  { id: 'inspire', cat: 'soft', tag: 'Leaders & Founders', title: 'InspireTalk (Leadership)', desc: 'Exclusive speaker sessions where industry leaders, VPs, and founders share candid execution playbooks and career lessons.' },
+  { id: 'pros', cat: 'hard', tag: 'Networking & Career Moves', title: 'InteractUp Professionals', desc: 'Cross-industry networking meetups where working professionals and leaders share job opportunities, referrals, transitions, and insights.' },
+  { id: 'mind', cat: 'hard', tag: 'Valuations, AI & Strategy', title: 'Mind Nutrients', desc: 'Invite-only peer batches (6–7 builders) teaching hard skills: financial valuations, latest AI updates, AI tools & strategy in 10-minute sprints.' },
+  { id: 'linkedin', cat: 'hard', tag: 'Profile & Audience Growth', title: 'LinkedIn Personal Branding', desc: 'Structured profile optimization, organic LinkedIn reach growth, CV reviews, and collaborative professional visibility.' },
+  { id: 'live', cat: 'exec', tag: 'Audits, Research & Corporate', title: 'Live Projects', desc: 'Multi-city industry assignments: mystery audits, fixed asset audits, stock audits, market research & direct corporate collaborations.' },
+  { id: 'blueprint', cat: 'exec', tag: 'Build & Test New Ideas', title: 'Blueprint Syndicate', desc: 'Collaborative innovation syndicate where builders design business models, prototype concepts, and test new ideas live.' },
+  { id: 'startup', cat: 'exec', tag: 'Funding Expos & Summits', title: 'Start-Up Group', desc: 'Founder ecosystem connecting early-stage startups with funding expos, venture pathways, pitch arenas, and co-founder matching.' },
+  { id: 'circle', cat: 'well', tag: 'Friendships & Wellbeing', title: 'Connect Circle', desc: 'Warm, supportive peer circles where strangers become real friends—helping members beat stress, isolation, and loneliness.' },
+  { id: 'social', cat: 'well', tag: 'Schools & Community Care', title: 'InteractUp Social', desc: 'Grassroots social welfare drives across schools and local communities delivering education support and civic impact.' },
+  { id: 'intl', cat: 'well', tag: 'Global Delegates & Summits', title: 'InteractUp International', desc: 'Monthly international youth conferences uniting delegates across countries for global dialogue, summits & cross-border exchanges.' }
+];
+
+export const LIVE_PROJECTS = [
+  { id: 'mystery', badge: 'Past Live Project • Pan-India', title: 'Mystery Audit', desc: 'On-ground customer experience evaluations, branch service-quality checks, and compliance reporting executed seamlessly across 45+ cities.', cities: ['Delhi NCR', 'Mumbai', 'Bengaluru', 'Pune', 'Kolkata', 'Tier-2/3 Hubs'] },
+  { id: 'asset', badge: 'Past Live Project • Pan-India', title: 'Fixed Asset Audit', desc: 'Physical asset verification, barcode tagging, condition logs, and multi-site location reconciliation delivered by disciplined student cohorts.', cities: ['Delhi NCR', 'Mumbai', 'Hyderabad', 'Chennai', 'Jaipur', 'Tier-2/3 Hubs'] },
+  { id: 'stock', badge: 'Past Live Project • Pan-India', title: 'Stock Audit', desc: 'Warehouse and retail physical inventory verification with exception summaries and structured corporate compliance handoffs.', cities: ['Mumbai', 'Bengaluru', 'Pune', 'Ahmedabad', 'Nagpur', 'Tier-2/3 Hubs'] },
+  { id: 'research', badge: 'Pan-India Track', title: 'Market & Youth Research', desc: 'Primary field surveys, retail checks, Gen-Z sentiment interviews, and actionable consumer insights grounded in real campuses.', cities: ['45+ Campuses', 'Metro', 'Tier-2', 'Tier-3', 'Online Cohorts'] },
+  { id: 'activation', badge: 'Pan-India Track', title: 'Campus Activation & Awareness', desc: 'High-trust 45+ campus outreach, product sampling launches, student awareness drives, and peer ambassador campaigns.', cities: ['Delhi NCR', 'Bengaluru', 'Pune', 'Mumbai', 'Kolkata', '45+ Campuses'] },
+  { id: 'corp', badge: 'Pan-India Track', title: 'Corporate Collaborations & Leagues', desc: 'End-to-end flagship competitions like STRAT-X, case leagues, Nexus hackathons, and managed corporate jury sprints.', cities: ['Unstop National', 'New Delhi HQ', 'Virtual Global', 'Partner Campuses'] }
+];
+
+export const COLLEGE_BENEFITS = [
+  { n: '01', k: 'Skill & Leadership', t: 'Campus Competitions', d: 'Structured soft-skill, debate, and leadership competitions for students across every academic discipline.' },
+  { n: '02', k: 'Campus R&D', t: 'R&D Integration', d: 'Co-deploy tested student-support workflows and speaking diagnostics directly into your campus programs.' },
+  { n: '03', k: 'Campus Impact', t: 'Campus Live Projects', d: 'Real industry live projects brought to campus for measurable student impact and elevated institutional visibility.' },
+  { n: '04', k: 'Career Pathways', t: 'Campus Internships', d: 'Curated internships aligned to academic schedules across Engineering, Medical, Law, Mgmt, Commerce & Arts.' },
+  { n: '05', k: 'Global Delegates', t: 'International Delegations', d: 'Exclusive seats inside InteractUp International monthly global youth summits and cross-border exchanges.' },
+  { n: '06', k: 'Flagship Immersions', t: 'New Delhi Immersion Edition', d: 'Multi-day institutional experiential learning: pedagogy, market sprints, mind games & cultural immersion.' },
+  { n: '07', k: 'Official Chapters', t: 'Evolving National Benefits', d: 'Continuous new initiatives, founder grants, and summit privileges unlocked exclusively for official partner colleges.' }
+];
 
 export const PROMPTS = [
   '“Convince a room of college founders why listening beats pitching in the first 30 seconds.”',
@@ -180,190 +199,97 @@ export const PROMPTS = [
 
 export const SAMPLES = [
   'So um basically, when you walk into a room of builders, like, most people just rush to talk about their app. Actually, I think if you pause and ask one sharp question first, you immediately earn trust. You know, great leaders do not fill every silence with words — they listen for the real problem, reframe it clearly, and then pitch a solution that truly sticks. Pause, breathe, and own your stage.',
-  'Every student has an idea worth hearing, yet too many of us stay quiet because we fear stumbling over one sentence. InteractUp changes that in thirty seconds at a time. When you practice speaking weekly with honest peers, your voice steadies, filler words vanish, and confidence becomes muscle memory. Stop waiting for the perfect script — take the mic today and build your clarity live.'
+  'You do not have to be great to start, you just have to start to be great. Inside InteractUp, every quiet student becomes a confident voice thirty seconds at a time. When you practice speaking weekly with supportive peers in Connect Circles, filler words drop, pacing steadies, and stage fear disappears. Take the mic today and build your presence live.'
 ];
 
-export const PROGRAMS = [
+export const QUIZ_QUESTIONS = [
   {
-    id: 'strat-x',
-    category: 'competition',
-    pill: 'Flagship Strategy Arena',
-    tone: 'amber',
-    meta: 'NATIONAL · UNSTOP',
-    title: 'STRAT-X: Idea to National Execution',
-    desc: 'InteractUp’s marquee case competition challenging teams to move beyond slide decks—research real structural problems like youth employability, build low-capital solutions, pitch to a jury, and execute hands-on sprints.',
-    tags: 'Live Sprints · Jury Defense · National Honours',
-    cta: 'Sponsor / Compete',
-    role: 'brand',
-    wide: true
+    q: '1. What is your current profile?',
+    options: [
+      { label: 'Undergraduate Student (All Streams)', tag: 'student' },
+      { label: 'Postgraduate / Specialized Degree', tag: 'pg' },
+      { label: 'Early-Stage Founder / Builder', tag: 'founder' },
+      { label: 'Working Professional', tag: 'pro' },
+      { label: 'Creative Writer, Actor or Artist', tag: 'creative' }
+    ]
   },
   {
-    id: 'immersion',
-    category: 'immersion',
-    pill: 'Institutional Flagship',
-    tone: 'mint',
-    meta: 'NEW DELHI NCR',
-    title: 'University Immersion Program',
-    desc: 'Multi-day experiential cohorts featuring live market challenges, mock press simulations, mind games, cultural immersion, and founder demo days.',
-    tags: 'MBA · Engg · Law · Arts',
-    cta: 'Bring Cohort',
-    role: 'college',
-    wide: false
+    q: '2. What is your #1 priority right now?',
+    options: [
+      { label: 'Impromptu Speaking, Stage Fear & Fluency', tag: 'speaking' },
+      { label: 'Personal Branding & LinkedIn Growth', tag: 'branding' },
+      { label: 'Mental Wellness, Support & True Friends', tag: 'wellness' },
+      { label: 'Casework, AI Tools & Strategy Skills', tag: 'strategy' },
+      { label: 'Pitching Startups & Funding Pathways', tag: 'startup' }
+    ]
   },
   {
-    id: 'circles',
-    category: 'community',
-    pill: 'City Mixers',
-    tone: 'ivory',
-    meta: 'ONLINE + OFFLINE',
-    title: 'Connect Circles',
-    desc: 'Curated, low-ego peer groups across Bengaluru, Delhi NCR, Mumbai, and Pune for candid feedback, networking, wellness check-ins, and bold ideas.',
-    tags: 'Small Cohorts · Peer Led',
-    cta: 'Find a Circle',
-    role: 'community',
-    wide: false
-  },
-  {
-    id: 'fluency',
-    category: 'speaking',
-    pill: 'Free Weekly Cohort',
-    tone: 'amber',
-    meta: 'BEGINNER FRIENDLY',
-    title: 'Fluency & Turncoat Labs',
-    desc: 'Structured impromptu JAMs, switch-side turncoat debates, storytelling sprints, and stage confidence tracking that banish mic anxiety week by week.',
-    tags: 'Weekly · Live Feedback',
-    cta: 'Reserve Seat',
-    role: 'student',
-    wide: false
-  },
-  {
-    id: 'nexus',
-    category: 'competition',
-    pill: 'Tech & Design Sprint',
-    tone: 'coral',
-    meta: 'PAN-INDIA BUILDERS',
-    title: 'InteractUp Nexus National Hackathon',
-    desc: 'Where design, engineering, and storytelling collide. Multi-round digital product challenges turning real youth community problems into live, deployed web experiences and prototypes.',
-    tags: 'Build · Deploy · Demo Live',
-    cta: 'Build With Us',
-    role: 'community',
-    wide: true
+    q: '3. How consistent can you be weekly?',
+    options: [
+      { label: 'Active weekly meetings & sprints', tag: 'high' },
+      { label: 'Bi-weekly workshops & live audits', tag: 'med' },
+      { label: 'Casual weekend debates & open circles', tag: 'low' }
+    ]
   }
+];
+
+export const QUIZ_MATCHES = {
+  speaking: ['Fluency & Weekend Sessions', 'Core Student Community', 'Theatre Group'],
+  branding: ['LinkedIn Personal Branding', 'InteractUp Professionals', 'InspireTalk (Leadership)'],
+  wellness: ['Connect Circle', 'InteractUp Social', 'InteractUp International'],
+  strategy: ['Mind Nutrients', 'Live Projects', 'Blueprint Syndicate'],
+  startup: ['Start-Up Group', 'Blueprint Syndicate', 'InspireTalk (Leadership)']
+};
+
+export const LINKEDIN_ACCOMPLISHMENTS = [
+  'Completed weekly Fluency Debate Session',
+  'Unlocked verified Streak Rewards Certificate (IU-CERT)',
+  'Solved a corporate case study outlining challenge',
+  'Shared a real wellness milestone in Connect Circle',
+  'Pitched a co-created startup MVP at Start-Up Group'
+];
+
+export const ANNOUNCEMENTS = [
+  { tag: 'Active Slots · Open', title: "Mrs. Shukla's Fluency Chapters: Mon/Wed Slots", body: 'Mrs. Shweta Shukla has opened 2 remaining seats for intensive impromptu speaking & operations coaching. Strictly capped at 4 learners per batch for max diagnostics.', cta: 'Claim Slot via WhatsApp', href: IU_LINKS.whatsappDirect },
+  { tag: 'City Chapter · Bengaluru', title: 'Connect Circle: Bangalore Offline Mixer', body: 'Weekend mixer for students and working professionals across all streams. Zero-ego referrals, CV diagnostics, and real human friendships.', cta: 'Request Invite', href: IU_LINKS.whatsappGroup },
+  { tag: 'Pan-India Milestone', title: 'InteractUp Crosses 6,000+ Confident Builders', body: 'From 5,000 to 6,000+ active members! Together: 400+ business casing outlines solved and 300+ students helped conquer stage anxiety across 45+ campuses.', cta: 'Follow on LinkedIn', href: IU_LINKS.linkedin }
 ];
 
 export const HUBS = [
-  {
-    id: 'delhi',
-    name: 'New Delhi NCR',
-    short: 'Delhi NCR',
-    x: 196,
-    y: 144,
-    flagship: true,
-    badge: 'Flagship Immersion Hub',
-    chapters: '12+',
-    circles: '8 Active',
-    format: 'Immersion · STRAT-X',
-    desc: 'Home to InteractUp’s University Immersion Programs, mock press arenas, live market sprints, and national jury finales.'
-  },
-  {
-    id: 'bengaluru',
-    name: 'Bengaluru',
-    short: 'Bengaluru',
-    x: 186,
-    y: 384,
-    flagship: true,
-    badge: 'Connect Circles Hub',
-    chapters: '9+',
-    circles: '10 Active',
-    format: 'Circles · Nexus Tech',
-    desc: 'Thriving peer-to-peer founder & student mixers, weekend speaking labs, and design-tech product sprints.'
-  },
-  {
-    id: 'mumbai',
-    name: 'Mumbai',
-    short: 'Mumbai',
-    x: 116,
-    y: 286,
-    flagship: false,
-    badge: 'Corporate & Pitch Hub',
-    chapters: '7+',
-    circles: '5 Active',
-    format: 'Live Projects · Debates',
-    desc: 'High-energy case sprints, brand audit collaborations, and turncoat debate nights across premier colleges.'
-  },
-  {
-    id: 'pune',
-    name: 'Pune',
-    short: 'Pune',
-    x: 132,
-    y: 312,
-    flagship: false,
-    badge: 'Student Chapter Hub',
-    chapters: '6+',
-    circles: '4 Active',
-    format: 'Fluency Labs · JAMs',
-    desc: 'Strong student-led speaking chapters connecting engineering, management, and liberal arts cohorts.'
-  },
-  {
-    id: 'hyderabad',
-    name: 'Hyderabad',
-    short: 'Hyderabad',
-    x: 218,
-    y: 334,
-    flagship: false,
-    badge: 'Builder Hub',
-    chapters: '5+',
-    circles: '4 Active',
-    format: 'Hackathons · Circles',
-    desc: 'Growing community of tech builders, student debaters, and campus ambassadors collaborating across institutes.'
-  },
-  {
-    id: 'nagpur',
-    name: 'Nagpur',
-    short: 'Nagpur',
-    x: 198,
-    y: 286,
-    flagship: false,
-    badge: 'Central India Hub',
-    chapters: '4+',
-    circles: '3 Active',
-    format: 'Speaking · Audits',
-    desc: 'Active regional connector bridging central India campuses into national InteractUp competitions.'
-  },
-  {
-    id: 'kolkata',
-    name: 'Kolkata',
-    short: 'Kolkata',
-    x: 326,
-    y: 224,
-    flagship: false,
-    badge: 'East Debate Hub',
-    chapters: '4+',
-    circles: '3 Active',
-    format: 'Mock Press · Debates',
-    desc: 'Deep culture of parliamentary debating, literary storytelling, and cross-campus extempore forums.'
-  }
+  { id: 'delhi', name: 'New Delhi NCR', short: 'Delhi NCR', x: 196, y: 144, flagship: true, badge: 'Flagship Immersion Hub', chapters: '12+', circles: '8 Active', format: 'Immersion · STRAT-X', desc: 'Home to the University Immersion Program (New Delhi Edition), mock press arenas, market sprints, and national jury finales.' },
+  { id: 'bengaluru', name: 'Bengaluru', short: 'Bengaluru', x: 186, y: 384, flagship: true, badge: 'Connect Circles Hub', chapters: '9+', circles: '10 Active', format: 'Offline Mixers · Nexus', desc: 'Active offline Connect Circle mixers, founder & student sessions, zero-ego referrals, and tech/design sprints.' },
+  { id: 'mumbai', name: 'Mumbai', short: 'Mumbai', x: 116, y: 286, flagship: false, badge: 'Corporate & Audits Hub', chapters: '7+', circles: '5 Active', format: 'Mystery & Stock Audits', desc: 'High-energy case leagues, live retail & branch audit execution, and turncoat debate nights across premier campuses.' },
+  { id: 'pune', name: 'Pune', short: 'Pune', x: 132, y: 312, flagship: false, badge: 'Student Chapter Hub', chapters: '6+', circles: '4 Active', format: 'Fluency Labs · JAMs', desc: 'Multidisciplinary student chapters uniting engineering, management, law, and liberal arts cohorts.' },
+  { id: 'hyderabad', name: 'Hyderabad', short: 'Hyderabad', x: 218, y: 334, flagship: false, badge: 'Builder Hub', chapters: '5+', circles: '4 Active', format: 'Asset Audits · Circles', desc: 'Growing cohort executing field verification projects, hackathons, and cross-campus debates.' },
+  { id: 'nagpur', name: 'Nagpur', short: 'Nagpur', x: 198, y: 286, flagship: false, badge: 'Central India Hub', chapters: '4+', circles: '3 Active', format: 'Speaking · Field Research', desc: 'Regional bridge connecting central India campuses straight into national InteractUp leagues.' },
+  { id: 'kolkata', name: 'Kolkata', short: 'Kolkata', x: 326, y: 224, flagship: false, badge: 'East Debate Hub', chapters: '4+', circles: '3 Active', format: 'Mock Press · Theatre', desc: 'Deep debating, literary storytelling, and theatre expression powering east-zone national presence.' }
 ];
 
-export const JOURNEY_STEPS = [
-  {
-    num: '01',
-    title: 'Step into the 30s Booth',
-    desc: 'Zero pressure, zero cost. Speak for thirty seconds, see your exact pace and filler words, and leave with one actionable fix.'
+export const CERT_SAMPLE_DB = {
+  'IU-CERT-2026-0001': {
+    name: 'Aarav Sharma',
+    college: 'Delhi Technological University',
+    event: 'STRAT-X National Strategy Finals',
+    rank: '1st Place · Block #001 Minted',
+    issuer: 'Aditya Govil · Founder, InteractUp',
+    date: 'May 2026',
+    blocks: 4
   },
-  {
-    num: '02',
-    title: 'Find Your Connect Circle',
-    desc: 'Join a low-ego weekly speaking or mixer cohort in your city or online—JAMs, turncoat debates, storytelling, and real friendships.'
-  },
-  {
-    num: '03',
-    title: 'Ship Real-World Execution',
-    desc: 'Enter STRAT-X, Nexus Hackathon, or campus field audits to solve live brand and community challenges under real mentor scrutiny.'
-  },
-  {
-    num: '04',
-    title: 'Lead a Campus Chapter',
-    desc: 'Step up as a chapter lead, immersion coordinator, or mentor—passing the mic to the next cohort of students across India.'
+  'IU-CERT-2026-0042': {
+    name: 'Ananya Rao',
+    college: 'RV College of Engineering, Bengaluru',
+    event: 'National Fluency & Turncoat League',
+    rank: 'Finalist · Streak Level 5',
+    issuer: 'Aditya Govil · Founder, InteractUp',
+    date: 'May 2026',
+    blocks: 2
   }
+};
+
+export const NCC_BENEFITS = [
+  'Official Executive Offer Letter on formal InteractUp stationery',
+  'Certificate of Tenure Completion with verifiable database ID',
+  'Founder’s Office Letter of Recommendation (signed by Aditya Govil & Board)',
+  'Lifetime access to InteractUp Executive Alum Guild & VC/mentor mixers',
+  '20-Year Sovereign Board Profit Endowment & Annual Community Fund share'
 ];
