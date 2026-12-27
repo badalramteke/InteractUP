@@ -192,8 +192,8 @@ def build_doc(args, out_path: Path):
 
     style_heading(doc, "2.3 Key Interactive Features Built", level=2)
     feat_bullets = [
-        "Interactive 3D-Depth Acoustic Constellation Hero: Custom HTML5 Canvas 3D-projected spherical node network representing connected voices across India, reactive to pointer movement and paired with a WCAG 2.2.2 Pause/Play motion toggle.",
-        "Dynamic Audience Lens Switcher: Synchronized hero pills and tabbed deep-dive panels dynamically rewrite headline copy, primary CTA, and proof metrics for each of the four target audiences (using keyboard-accessible ARIA tabs and hidden=\"until-found\" panels).",
+        "Interactive Three.js WebGL 3D Stage: Geodesic wireframe core, glowing nucleus, 3 tilted orbital acoustic signal rings, 32 pulsing 3D equalizer monoliths, and a 260-node Fibonacci voice constellation—with damped mouse parallax, scroll depth, live audience color morphing, and a WCAG 2.2.2 Pause/Play motion toggle.",
+        "Dynamic Audience Lens Switcher (Framer Motion): Synchronized hero pills and tabbed deep-dive panels featuring spring-physics layoutId sliding indicators and AnimatePresence cross-fades that dynamically tailor headlines, metrics, and CTAs for all four target audiences.",
         "Live 30-Second Speaker Booth: Browser-native Web Speech API transcription (en-IN) with animated live waveform bars, 1-click “Run Sample Pitch” demo mode (works without microphone permission), real-time WPM pacing meter (130–160 sweet spot), filler-word detection & inline X-ray highlighting, clarity score (/100), and personalized next-drill guidance.",
         "Filterable Flagships Bento Grid: Interactive category chips for STRAT-X, University Immersion Program (New Delhi NCR), Connect Circles, Fluency & Turncoat Labs, and InteractUp Nexus National Hackathon.",
         "Interactive Pan-India Campus Hub Map: Custom geometric SVG India map with radiating connection arcs and clickable, keyboard-focusable pins for New Delhi NCR, Bengaluru, Mumbai, Pune, Hyderabad, Nagpur, and Kolkata.",
@@ -205,7 +205,7 @@ def build_doc(args, out_path: Path):
     style_heading(doc, "2.4 Design Decisions, Accessibility & Performance", level=2)
     design_bullets = [
         "Editorial Typography: Paired Bricolage Grotesque (bold display), Instrument Serif (italic editorial warmth), DM Sans (body clarity), and JetBrains Mono (telemetry scorecards).",
-        "Zero-Build Architecture: Pure semantic HTML5, modern CSS, and vanilla ES6+ JavaScript—sub-second load time, zero build failures, instant deployment via drag-and-drop to Netlify Drop, Vercel, Cloudflare Pages, or GitHub Pages.",
+        "Modern React + Vite Code-Split Architecture: Modular React 18 components bundled with Vite 6 into separate cached chunks (three, motion, app), paired with GSAP 3 ScrollTrigger choreography, Framer Motion 12 spring physics, and cursor-tracked 3D perspective TiltCards—deployed worldwide on Cloudflare Pages.",
         "Inclusive Motion & Accessibility: Semantic landmarks, skip-to-content link, visible :focus-visible rings, scroll-driven CSS reveals (animation-timeline: view()) with IntersectionObserver fallback, prefers-reduced-motion respect, native <dialog> focus/scroll containment (overscroll-behavior: contain), and progressive light-dismiss fallback.",
     ]
     for b in design_bullets:
@@ -239,15 +239,17 @@ def build_doc(args, out_path: Path):
         rr.font.color.rgb = RGBColor(0xF7, 0xF3, 0xEA)
 
     disclosures = [
-        ("Frontend Core", "HTML5, CSS3, Vanilla JavaScript (ES6+)", "Semantic markup, responsive layout, scroll-driven animations, interactive maps, native <dialog>, localStorage demo flow"),
-        ("Graphics & Interactivity", "HTML5 Canvas 2D & Inline SVG", "3D-projected Acoustic Constellation hero sphere, stylized India campus hub network map, crisp logo mark"),
-        ("Browser Speech API", "Web Speech API (SpeechRecognition, en-IN)", "Optional live voice transcription for the 30-Second Speaker Booth with instant sample-pitch fallback"),
+        ("Frontend Framework", "React 18 + Vite 6", "Component-driven SPA architecture, fast ES module bundling, code-split chunks (three, motion)"),
+        ("3D WebGL Engine", "Three.js (0.172)", "Interactive 3D geodesic core, 3 orbital acoustic signal rings, 32 pulsing equalizer monoliths, 260-node Fibonacci particle constellation, damped camera parallax, live audience color morphing"),
+        ("Scroll & Motion", "GSAP 3 (ScrollTrigger) + Framer Motion 12", "Cinematic hero stagger, scroll-progress laser bar, ScrollTrigger reveals, spring-physics layoutId sliding pills/underlines, AnimatePresence transitions, 3D perspective TiltCards"),
+        ("Icons & UI", "Lucide React + Native HTML5 <dialog>", "Crisp vector iconography, accessible modal focus/scroll containment with progressive Safari closedby fallback"),
+        ("Browser Speech API", "Web Speech API (SpeechRecognition, en-IN)", "Optional live voice transcription for the 30-Second Speaker Booth with instant sample-pitch fallback & animated SVG score ring"),
         ("Typography", "Google Fonts (Bricolage Grotesque, Instrument Serif, DM Sans, JetBrains Mono)", "Display headlines, italic editorial accents, body readability, and monospace scorecard telemetry"),
-        ("AI Coding Assistant", "Google Antigravity (Gemini)", "Accelerated research synthesis, UI/UX code authoring, accessibility pattern alignment, and automated .docx generation under rapid sprint constraints"),
-        ("Web Standards Reference", "Modern Web Guidance (modern-web-guidance)", "Best-practice implementation of native <dialog>, scroll containment, accessible tabs, reduced-motion handling, and scroll-driven animations"),
+        ("AI Coding Assistant", "Google Antigravity (Gemini)", "Accelerated research synthesis, React/3D/motion code authoring, accessibility alignment, and automated .docx generation"),
+        ("Web Standards Reference", "Modern Web Guidance (modern-web-guidance)", "Best-practice implementation of native <dialog>, scroll containment, accessible tabs, and reduced-motion handling"),
         ("Documentation & Automation", "Python 3.13 + python-docx 1.2.0", "Automated compilation and styling of this master Round 1 Word submission document"),
-        ("Cloud Storage & Collaboration", "Google Drive (via Google Drive CLI)", "Hosting walkthrough video, source archive backup, and compiled Round 1 supporting materials"),
-        ("Hosting / Deployment", "Netlify Drop / Vercel / GitHub Pages (Static)", "Instant HTTPS static deployment of the site/ folder"),
+        ("Cloud Storage & Hosting", "Google Drive + Cloudflare Pages (Wrangler)", "Walkthrough/supporting material storage and instant global HTTPS deployment to interactup-open-stage.pages.dev"),
+        ("Source Control", "Git & GitHub", "Version-controlled repository hosting at github.com/badalramteke/InteractUP"),
         ("Recording & Media", "Screen Recorder (Xbox Game Bar / OBS / Loom)", "Capturing the 60–90 second interactive walkthrough video"),
     ]
     for cat, tool, purpose in disclosures:
