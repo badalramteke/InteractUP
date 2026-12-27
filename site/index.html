@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InteractUp — India’s Open Stage for Youth Leadership & Speaking</title>
+  <meta name="description" content="Reimagined digital identity for InteractUp: India's national youth organization powering public speaking, Connect Circles, 45+ campus chapters, University Immersion, STRAT-X, and industry partnerships.">
+  <meta name="theme-color" content="#0A0B0F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="InteractUp Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="#FF8A2B"/>
+            <path d="M11 21V15M16 23V9M21 21V13" stroke="#0A0B0F" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Interact<span class="accent-text">Up</span></span>
+        <span class="brand-badge">National Youth NGO</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#audiences">Audiences</a></li>
+          <li><a href="#speaker-booth">Speaker Booth</a></li>
+          <li><a href="#programs">Flagships</a></li>
+          <li><a href="#network">45+ Campuses</a></li>
+          <li><a href="#journey">Journey</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="tourTrigger">Judge Tour</button>
+        <button type="button" class="btn btn-primary btn-sm" data-open-connect="student">Join Stage</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav aria-label="Mobile">
+        <ul>
+          <li><a href="#audiences">Audiences</a></li>
+          <li><a href="#speaker-booth">Speaker Booth</a></li>
+          <li><a href="#programs">Flagships</a></li>
+          <li><a href="#network">45+ Campuses</a></li>
+          <li><a href="#journey">Journey</a></li>
+        </ul>
+        <div class="mobile-nav-cta">
+          <button type="button" class="btn btn-primary" data-open-connect="student">Join the Open Stage</button>
+          <button type="button" class="btn btn-ghost" id="mobileTourTrigger">Quick Judge Tour</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-stage" aria-hidden="true">
+        <canvas id="stageCanvas"></canvas>
+        <div class="stage-glow stage-glow-a"></div>
+        <div class="stage-glow stage-glow-b"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-top-meta">
+          <span class="live-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            45+ Campuses · New Delhi NCR Immersion · Free &amp; Youth-Led
+          </span>
+          <button type="button" class="motion-toggle" id="motionToggle" aria-label="Pause background constellation animation">
+            <span class="motion-icon" aria-hidden="true">⏸</span>
+            <span class="motion-label">Pause motion</span>
+          </button>
+        </div>
+
+        <h1 class="hero-title" id="heroTitle" tabindex="-1">
+          Where shy voices turn into <em class="serif-accent">national stages.</em>
+        </h1>
+
+        <p class="hero-subtitle" id="heroSubtitle">
+          InteractUp is India’s experiential youth ecosystem uniting public speaking, Connect Circles, 45+ campus chapters, University Immersion Programs, and live corporate challenges—built for students, colleges, brands, and builders.
+        </p>
+
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-primary btn-lg" id="heroPrimaryCta">
+            Try the 30s Speaker Booth
+          </button>
+          <a href="#programs" class="btn btn-outline btn-lg" id="heroSecondaryCta">Explore Flagships</a>
+        </div>
+
+        <!-- Inline Quick Audience Lens Switcher -->
+        <div class="lens-bar" aria-label="Personalize view by audience">
+          <span class="lens-label">Viewing as:</span>
+          <div class="lens-pills" role="tablist" aria-label="Select your audience">
+            <button type="button" role="tab" id="hero-lens-student" class="lens-pill" aria-selected="true" data-audience="student">Students &amp; Pros</button>
+            <button type="button" role="tab" id="hero-lens-college" class="lens-pill" aria-selected="false" data-audience="college">Colleges &amp; Institutions</button>
+            <button type="button" role="tab" id="hero-lens-brand" class="lens-pill" aria-selected="false" data-audience="brand">Companies &amp; Brands</button>
+            <button type="button" role="tab" id="hero-lens-community" class="lens-pill" aria-selected="false" data-audience="community">Communities &amp; Founders</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Proof Strip -->
+        <dl class="metrics-strip" id="heroMetrics" aria-label="InteractUp national impact">
+          <div class="metric-item">
+            <dt>Campus Chapters</dt>
+            <dd>45+</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Active Speakers &amp; Members</dt>
+            <dd>5,000+</dd>
+          </div>
+          <div class="metric-item">
+            <dt>City Hubs</dt>
+            <dd>12+</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Speaking Practice Cost</dt>
+            <dd>Free</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- AUDIENCE ECOSYSTEM (Tabs) -->
+    <section class="section audience-section" id="audiences">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Four Audiences · One Ecosystem</span>
+          <h2>Built for everyone who <em class="serif-accent">speaks, teaches, hires,</em> or builds.</h2>
+          <p class="section-desc">Switch lenses below—every track connects academic theory to real-world execution.</p>
+        </div>
+
+        <div class="tabs-shell reveal">
+          <div class="tablist" role="tablist" aria-label="InteractUp audience tracks">
+            <button type="button" role="tab" id="tab-student" class="tab-btn" aria-selected="true" data-audience-tab="student">
+              <span class="tab-index">01</span>
+              <span class="tab-text">Students &amp; Young Pros</span>
+            </button>
+            <button type="button" role="tab" id="tab-college" class="tab-btn" aria-selected="false" data-audience-tab="college">
+              <span class="tab-index">02</span>
+              <span class="tab-text">Colleges &amp; Institutions</span>
+            </button>
+            <button type="button" role="tab" id="tab-brand" class="tab-btn" aria-selected="false" data-audience-tab="brand">
+              <span class="tab-index">03</span>
+              <span class="tab-text">Companies &amp; Brands</span>
+            </button>
+            <button type="button" role="tab" id="tab-community" class="tab-btn" aria-selected="false" data-audience-tab="community">
+              <span class="tab-index">04</span>
+              <span class="tab-text">Communities &amp; Founders</span>
+            </button>
+          </div>
+
+          <div class="tabpanels-stack">
+            <!-- Panel 1: Students -->
+            <div role="tabpanel" id="panel-student" aria-labelledby="tab-student" tabindex="0">
+              <div class="panel-card panel-student">
+                <div class="panel-copy">
+                  <span class="pill pill-amber">For Students &amp; Young Professionals</span>
+                  <h3>Lose stage fear. Gain proof of execution.</h3>
+                  <p>Move beyond passive webinars. Practice impromptu JAMs, turncoat debates, and mock press drills inside supportive weekly cohorts—then graduate to live market audits and national strategy finals.</p>
+                  <ul class="feature-checklist">
+                    <li>Free 30-Second Speaker Booth with instant pace &amp; filler diagnostics</li>
+                    <li>Weekly fluency batches &amp; peer-led Connect Circles across cities</li>
+                    <li>Verified live projects, STRAT-X national certificates &amp; mentor feedback</li>
+                    <li>Portfolio-ready case work that stands out in placement interviews</li>
+                  </ul>
+                  <div class="panel-actions">
+                    <a href="#speaker-booth" class="btn btn-primary">Practice Now (Free)</a>
+                    <button type="button" class="btn btn-ghost" data-open-connect="student">Join a Weekly Batch</button>
+                  </div>
+                </div>
+                <div class="panel-visual">
+                  <div class="stat-bento">
+                    <div class="bento-tile accent-tile">
+                      <span class="bento-k">Avg. WPM Goal</span>
+                      <span class="bento-v">135–155</span>
+                      <span class="bento-s">Measured live in-browser</span>
+                    </div>
+                    <div class="bento-tile">
+                      <span class="bento-k">Practice Format</span>
+                      <span class="bento-v">JAM · Debate</span>
+                      <span class="bento-s">Turncoat, Mock Press &amp; Storytelling</span>
+                    </div>
+                    <div class="bento-tile span-2">
+                      <span class="bento-k">Student Spotlight Track</span>
+                      <div class="track-steps">
+                        <span>1. Speaker Booth</span>
+                        <span aria-hidden="true">→</span>
+                        <span>2. Connect Circle</span>
+                        <span aria-hidden="true">→</span>
+                        <span>3. STRAT-X Finals</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Colleges -->
+            <div role="tabpanel" id="panel-college" aria-labelledby="tab-college" hidden="until-found">
+              <div class="panel-card panel-college">
+                <div class="panel-copy">
+                  <span class="pill pill-mint">For Colleges &amp; Educational Institutions</span>
+                  <h3>Turn campus clubs into placement-ready powerhouses.</h3>
+                  <p>Launch an official InteractUp Campus Chapter or bring a multi-day University Immersion Program to New Delhi—combining experiential pedagogy, market sprints, mind games, and behavioral evaluation.</p>
+                  <ul class="feature-checklist">
+                    <li>Turnkey 45+ campus chapter playbook with trained student leads</li>
+                    <li>New Delhi University Immersion: industry visits, simulations &amp; demo days</li>
+                    <li>Measurable cohort communication &amp; confidence baseline scorecards</li>
+                    <li>Cross-discipline cohorts across MBA, engineering, law &amp; liberal arts</li>
+                  </ul>
+                  <div class="panel-actions">
+                    <button type="button" class="btn btn-primary" data-open-connect="college">Launch a Campus Chapter</button>
+                    <a href="#programs" class="btn btn-ghost">See Immersion Edition</a>
+                  </div>
+                </div>
+                <div class="panel-visual">
+                  <div class="stat-bento">
+                    <div class="bento-tile mint-tile">
+                      <span class="bento-k">Partner Network</span>
+                      <span class="bento-v">45+ Campuses</span>
+                      <span class="bento-s">Pan-India universities &amp; colleges</span>
+                    </div>
+                    <div class="bento-tile">
+                      <span class="bento-k">Flagship Hub</span>
+                      <span class="bento-v">New Delhi</span>
+                      <span class="bento-s">Experiential immersion cohorts</span>
+                    </div>
+                    <div class="bento-tile span-2">
+                      <span class="bento-k">Institutional Outcomes</span>
+                      <div class="track-steps">
+                        <span>Higher Placement Readiness</span>
+                        <span aria-hidden="true">·</span>
+                        <span>National Visibility</span>
+                        <span aria-hidden="true">·</span>
+                        <span>Faculty Co-Hosting</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Brands -->
+            <div role="tabpanel" id="panel-brand" aria-labelledby="tab-brand" hidden="until-found">
+              <div class="panel-card panel-brand">
+                <div class="panel-copy">
+                  <span class="pill pill-coral">For Companies, Brands &amp; Partners</span>
+                  <h3>Tap authentic Gen-Z insight &amp; battle-tested talent.</h3>
+                  <p>Skip stale campus banners. Co-design real-world case briefs inside STRAT-X, sponsor Nexus build sprints, run field audits across 45+ campuses, and meet articulate builders who already know how to execute.</p>
+                  <ul class="feature-checklist">
+                    <li>Co-branded national challenges (STRAT-X &amp; Nexus Hackathon tracks)</li>
+                    <li>Rapid campus market research &amp; Gen-Z behavioral field audits</li>
+                    <li>Direct access to pre-vetted speakers, strategists &amp; student leads</li>
+                    <li>High-trust CSR / youth skill-building impact under an active NGO</li>
+                  </ul>
+                  <div class="panel-actions">
+                    <button type="button" class="btn btn-primary" data-open-connect="brand">Partner on a Challenge</button>
+                    <a href="#network" class="btn btn-ghost">Explore Reach Map</a>
+                  </div>
+                </div>
+                <div class="panel-visual">
+                  <div class="stat-bento">
+                    <div class="bento-tile coral-tile">
+                      <span class="bento-k">Execution Model</span>
+                      <span class="bento-v">Live Briefs</span>
+                      <span class="bento-s">Real sprints, zero fluff decks</span>
+                    </div>
+                    <div class="bento-tile">
+                      <span class="bento-k">Engagement</span>
+                      <span class="bento-v">12+ Hubs</span>
+                      <span class="bento-s">Metro &amp; Tier-2 youth pulse</span>
+                    </div>
+                    <div class="bento-tile span-2">
+                      <span class="bento-k">Partnership Formats</span>
+                      <div class="track-steps">
+                        <span>Case Sponsor</span>
+                        <span aria-hidden="true">·</span>
+                        <span>Campus Audit</span>
+                        <span aria-hidden="true">·</span>
+                        <span>Hiring Jury</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 4: Communities & Founders -->
+            <div role="tabpanel" id="panel-community" aria-labelledby="tab-community" hidden="until-found">
+              <div class="panel-card panel-community">
+                <div class="panel-copy">
+                  <span class="pill pill-ivory">For Communities, Participants &amp; Founders</span>
+                  <h3>Build your circle. Test your boldest pitch.</h3>
+                  <p>Connect Circles bring together curious builders, storytellers, and aspiring founders for low-ego feedback, weekend wellness mixers, mock pitch roasts, and Founder’s Office collaboration sprints.</p>
+                  <ul class="feature-checklist">
+                    <li>Curated online &amp; offline Connect Circles in Bengaluru, Delhi NCR, Mumbai &amp; more</li>
+                    <li>Safe, structured pitch testing before investor or hackathon demo days</li>
+                    <li>Cross-city event collaborations &amp; open speaker swaps</li>
+                    <li>Pathways into core committee, strategy &amp; content-builder roles</li>
+                  </ul>
+                  <div class="panel-actions">
+                    <button type="button" class="btn btn-primary" data-open-connect="community">Host or Join a Circle</button>
+                    <a href="#journey" class="btn btn-ghost">See Member Roadmap</a>
+                  </div>
+                </div>
+                <div class="panel-visual">
+                  <div class="stat-bento">
+                    <div class="bento-tile ivory-tile">
+                      <span class="bento-k">Core Spirit</span>
+                      <span class="bento-v">Low-Ego</span>
+                      <span class="bento-s">Candid peer growth circles</span>
+                    </div>
+                    <div class="bento-tile">
+                      <span class="bento-k">Demo Days</span>
+                      <span class="bento-v">STRAT-X · Nexus</span>
+                      <span class="bento-s">Idea → Prototype → Stage</span>
+                    </div>
+                    <div class="bento-tile span-2">
+                      <span class="bento-k">Ideal For</span>
+                      <div class="track-steps">
+                        <span>First-Time Founders</span>
+                        <span aria-hidden="true">·</span>
+                        <span>Club Leads</span>
+                        <span aria-hidden="true">·</span>
+                        <span>Creators</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNATURE INTERACTIVE: 30-SECOND SPEAKER BOOTH -->
+    <section class="section booth-section" id="speaker-booth">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Signature Interactive Experience</span>
+          <h2>The 30-Second <em class="serif-accent">Speaker Booth</em></h2>
+          <p class="section-desc">Inspired by InteractUp’s browser speaking lab—speak live with your mic, type a pitch, or run an instant sample to get real-time pacing, filler-word, and clarity feedback.</p>
+        </div>
+
+        <div class="booth-grid reveal">
+          <!-- Controls & Input -->
+          <div class="booth-console">
+            <div class="prompt-card">
+              <div class="prompt-top">
+                <span class="mono-label">PROMPT · JAM ROUND</span>
+                <button type="button" class="btn-link" id="shufflePromptBtn">↻ New prompt</button>
+              </div>
+              <p class="prompt-text" id="boothPrompt">“Convince a room of college founders why listening beats pitching in the first 30 seconds.”</p>
+            </div>
+
+            <div class="waveform-bar" aria-hidden="true">
+              <div class="wave-bars" id="waveBars">
+                <!-- Populated by JS -->
+              </div>
+              <div class="timer-display">
+                <span class="mono-label">TIME</span>
+                <strong id="boothTimer">00:30</strong>
+              </div>
+            </div>
+
+            <div class="booth-controls">
+              <button type="button" class="btn btn-primary" id="micRecordBtn">
+                <span id="micBtnLabel">Start Live Mic</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="sampleRunBtn">Run Sample Pitch</button>
+              <button type="button" class="btn btn-ghost" id="analyzeTextBtn">Analyze Text</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="resetBoothBtn">Reset</button>
+            </div>
+
+            <label for="transcriptInput" class="field-label">Live Transcript / Paste Your Pitch (30–60 seconds)</label>
+            <textarea id="transcriptInput" rows="4" placeholder="Click 'Start Live Mic' to speak aloud, click 'Run Sample Pitch' for an instant demo, or type your own 30-second pitch here..."></textarea>
+
+            <p class="booth-status" id="boothStatus" role="status" aria-live="polite">
+              Ready. No mic needed — click “Run Sample Pitch” to see instant diagnostics.
+            </p>
+          </div>
+
+          <!-- Diagnostic Scorecard -->
+          <div class="booth-scorecard" aria-label="Speech diagnostic scorecard">
+            <div class="score-header">
+              <div>
+                <span class="mono-label">INTERACTUP SCORECARD</span>
+                <h3>Stage Confidence Snapshot</h3>
+              </div>
+              <div class="score-ring" id="scoreRing">
+                <span class="score-number" id="clarityScore">--</span>
+                <span class="score-denom">/100</span>
+              </div>
+            </div>
+
+            <div class="gauge-grid">
+              <div class="gauge-box">
+                <span class="gauge-label">Pace (WPM)</span>
+                <strong class="gauge-value" id="wpmValue">—</strong>
+                <div class="meter-track" aria-hidden="true">
+                  <div class="meter-fill" id="wpmBar" style="width: 0%"></div>
+                </div>
+                <span class="gauge-hint" id="wpmHint">Sweet spot: 130–160 WPM</span>
+              </div>
+              <div class="gauge-box">
+                <span class="gauge-label">Filler Words</span>
+                <strong class="gauge-value" id="fillerCount">—</strong>
+                <div class="meter-track" aria-hidden="true">
+                  <div class="meter-fill meter-coral" id="fillerBar" style="width: 0%"></div>
+                </div>
+                <span class="gauge-hint" id="fillerHint">Detects um, uh, like, basically…</span>
+              </div>
+              <div class="gauge-box">
+                <span class="gauge-label">Word Count</span>
+                <strong class="gauge-value" id="wordCount">—</strong>
+                <span class="gauge-hint">Ideal 30s pitch: 65–85 words</span>
+              </div>
+              <div class="gauge-box">
+                <span class="gauge-label">Power Verdict</span>
+                <strong class="gauge-value verdict-text" id="verdictLabel">Waiting</strong>
+                <span class="gauge-hint" id="verdictHint">Run a pitch to score</span>
+              </div>
+            </div>
+
+            <div class="highlight-box">
+              <span class="mono-label">FILLER-WORD X-RAY</span>
+              <p class="highlighted-transcript" id="highlightedTranscript">
+                Filler words you use will be flagged here so you can swap them for confident pauses.
+              </p>
+            </div>
+
+            <div class="next-drill">
+              <span class="mono-label">RECOMMENDED NEXT DRILL</span>
+              <p id="nextDrillText">Join a weekly InteractUp Connect Circle for live peer feedback on pacing, pauses, and storytelling hooks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAGSHIP PROGRAMS (Bento Grid) -->
+    <section class="section programs-section" id="programs">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Signature Programs &amp; Competitions</span>
+          <h2>Not just workshops. <em class="serif-accent">Real arenas to execute.</em></h2>
+        </div>
+
+        <div class="program-filters reveal" role="group" aria-label="Filter programs">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All Flagships</button>
+          <button type="button" class="filter-chip" data-filter="speaking" aria-pressed="false">Speaking</button>
+          <button type="button" class="filter-chip" data-filter="competition" aria-pressed="false">Competitions</button>
+          <button type="button" class="filter-chip" data-filter="immersion" aria-pressed="false">Immersion</button>
+          <button type="button" class="filter-chip" data-filter="community" aria-pressed="false">Community</button>
+        </div>
+
+        <div class="programs-grid" id="programsGrid">
+          <article class="program-card span-2 reveal" data-category="competition">
+            <div class="card-meta">
+              <span class="pill pill-amber">Flagship Strategy Arena</span>
+              <span class="mono-label">NATIONAL · UNSTOP</span>
+            </div>
+            <h3>STRAT-X: Idea to National Execution</h3>
+            <p>InteractUp’s marquee case competition challenging teams to move beyond slide decks—research real structural problems like youth employability, build low-capital solutions, pitch to a jury, and execute hands-on sprints.</p>
+            <div class="card-footer">
+              <span>Live Sprints · Jury Defense · National Honours</span>
+              <button type="button" class="btn-link" data-open-connect="brand">Sponsor / Compete →</button>
+            </div>
+          </article>
+
+          <article class="program-card reveal" data-category="immersion">
+            <div class="card-meta">
+              <span class="pill pill-mint">Institutional Flagship</span>
+              <span class="mono-label">NEW DELHI NCR</span>
+            </div>
+            <h3>University Immersion Program</h3>
+            <p>Multi-day experiential cohorts featuring live market challenges, mock press simulations, mind games, cultural immersion, and founder demo days.</p>
+            <div class="card-footer">
+              <span>MBA · Engg · Law · Arts</span>
+              <button type="button" class="btn-link" data-open-connect="college">Bring Cohort →</button>
+            </div>
+          </article>
+
+          <article class="program-card reveal" data-category="community">
+            <div class="card-meta">
+              <span class="pill pill-ivory">City Mixers</span>
+              <span class="mono-label">ONLINE + OFFLINE</span>
+            </div>
+            <h3>Connect Circles</h3>
+            <p>Curated, low-ego peer groups across Bengaluru, Delhi NCR, Mumbai, and Pune for candid feedback, networking, wellness check-ins, and bold ideas.</p>
+            <div class="card-footer">
+              <span>Small Cohorts · Peer Led</span>
+              <button type="button" class="btn-link" data-open-connect="community">Find a Circle →</button>
+            </div>
+          </article>
+
+          <article class="program-card reveal" data-category="speaking">
+            <div class="card-meta">
+              <span class="pill pill-amber">Free Weekly Cohort</span>
+              <span class="mono-label">BEGINNER FRIENDLY</span>
+            </div>
+            <h3>Fluency &amp; Turncoat Labs</h3>
+            <p>Structured impromptu JAMs, switch-side turncoat debates, storytelling sprints, and stage confidence tracking that banish mic anxiety week by week.</p>
+            <div class="card-footer">
+              <span>Weekly · Live Feedback</span>
+              <button type="button" class="btn-link" data-open-connect="student">Reserve Seat →</button>
+            </div>
+          </article>
+
+          <article class="program-card span-2 reveal" data-category="competition">
+            <div class="card-meta">
+              <span class="pill pill-coral">Tech &amp; Design Sprint</span>
+              <span class="mono-label">PAN-INDIA BUILDERS</span>
+            </div>
+            <h3>InteractUp Nexus National Hackathon</h3>
+            <p>Where design, engineering, and storytelling collide. Multi-round digital product challenges turning real youth community problems into live, deployed web experiences and prototypes.</p>
+            <div class="card-footer">
+              <span>Build · Deploy · Demo Live</span>
+              <button type="button" class="btn-link" data-open-connect="community">Build With Us →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE INDIA CAMPUS NETWORK MAP -->
+    <section class="section network-section" id="network">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Pan-India Footprint</span>
+          <h2>45+ Campus Chapters. <em class="serif-accent">One connected voice.</em></h2>
+          <p class="section-desc">Explore InteractUp’s active hubs—click any city node to inspect its flagship activity and chapter focus.</p>
+        </div>
+
+        <div class="network-layout reveal">
+          <div class="map-frame">
+            <div class="map-header">
+              <span class="mono-label">INTERACTIVE HUB MAP · INDIA</span>
+              <span class="map-legend"><span class="dot-amber"></span> Flagship Hub <span class="dot-mint"></span> Active City Node</span>
+            </div>
+            <svg class="india-map" viewBox="0 0 460 520" role="img" aria-label="Stylized map of India showing InteractUp campus hubs across major cities">
+              <defs>
+                <radialGradient id="mapHalo" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#FF8A2B" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="#0A0B0F" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="460" height="520" fill="url(#mapHalo)" rx="18"/>
+              <!-- Subtle coordinate grid -->
+              <g stroke="rgba(247,243,234,0.06)" stroke-width="1">
+                <line x1="0" y1="130" x2="460" y2="130"/>
+                <line x1="0" y1="260" x2="460" y2="260"/>
+                <line x1="0" y1="390" x2="460" y2="390"/>
+                <line x1="115" y1="0" x2="115" y2="520"/>
+                <line x1="230" y1="0" x2="230" y2="520"/>
+                <line x1="345" y1="0" x2="345" y2="520"/>
+              </g>
+              <!-- Stylized Geometric Silhouette of India -->
+              <path d="M168 38 L215 32 L240 62 L232 95 L268 124 L318 148 L368 146 L402 174 L388 214 L344 218 L322 252 L288 292 L244 342 L222 404 L204 468 L184 484 L162 440 L142 380 L118 320 L102 256 L66 226 L62 190 L98 164 L132 132 L148 92 Z"
+                    fill="rgba(255,255,255,0.035)" stroke="rgba(247,243,234,0.22)" stroke-width="1.5" stroke-linejoin="round"/>
+              <!-- Connection arcs radiating from New Delhi NCR -->
+              <g class="hub-arcs" stroke="rgba(255,138,43,0.28)" stroke-width="1.2" fill="none" stroke-dasharray="4 5">
+                <path d="M196 144 Q130 220 116 286"/>
+                <path d="M196 144 Q145 240 132 312"/>
+                <path d="M196 144 Q210 265 186 384"/>
+                <path d="M196 144 Q255 185 326 224"/>
+                <path d="M196 144 Q190 210 198 286"/>
+                <path d="M196 144 Q225 275 218 334"/>
+              </g>
+              <!-- Hub nodes (interactive buttons inside foreignObject-free pure SVG focusable circles) -->
+              <g id="mapNodes"></g>
+            </svg>
+          </div>
+
+          <aside class="hub-detail-panel" aria-live="polite">
+            <div class="hub-chip-row" id="hubButtons" role="group" aria-label="Select a city hub"></div>
+            <div class="hub-card" id="hubDetailCard">
+              <span class="pill pill-amber" id="hubBadge">Flagship Immersion Hub</span>
+              <h3 id="hubName">New Delhi NCR</h3>
+              <p class="hub-desc" id="hubDesc">Home to InteractUp’s University Immersion Programs, mock press arenas, live market sprints, and national jury finales.</p>
+              <dl class="hub-stats">
+                <div>
+                  <dt>Chapters</dt>
+                  <dd id="hubChapters">12+</dd>
+                </div>
+                <div>
+                  <dt>Connect Circles</dt>
+                  <dd id="hubCircles">8 Active</dd>
+                </div>
+                <div>
+                  <dt>Flagship Format</dt>
+                  <dd id="hubFormat">Immersion · STRAT-X</dd>
+                </div>
+              </dl>
+              <button type="button" class="btn btn-primary btn-sm" data-open-connect="college" id="hubActionBtn">Connect with New Delhi NCR</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCROLLYTELLING JOURNEY -->
+    <section class="section journey-section" id="journey">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How Growth Happens</span>
+          <h2>From <em class="serif-accent">“I freeze on stage”</em> to leading a room.</h2>
+        </div>
+
+        <ol class="journey-timeline">
+          <li class="timeline-step reveal">
+            <span class="step-num">01</span>
+            <div class="step-body">
+              <h3>Step into the 30s Booth</h3>
+              <p>Zero pressure, zero cost. Speak for thirty seconds, see your exact pace and filler words, and leave with one actionable fix.</p>
+            </div>
+          </li>
+          <li class="timeline-step reveal">
+            <span class="step-num">02</span>
+            <div class="step-body">
+              <h3>Find Your Connect Circle</h3>
+              <p>Join a low-ego weekly speaking or mixer cohort in your city or online—JAMs, turncoat debates, storytelling, and real friendships.</p>
+            </div>
+          </li>
+          <li class="timeline-step reveal">
+            <span class="step-num">03</span>
+            <div class="step-body">
+              <h3>Ship Real-World Execution</h3>
+              <p>Enter STRAT-X, Nexus Hackathon, or campus field audits to solve live brand and community challenges under real mentor scrutiny.</p>
+            </div>
+          </li>
+          <li class="timeline-step reveal">
+            <span class="step-num">04</span>
+            <div class="step-body">
+              <h3>Lead a Campus Chapter</h3>
+              <p>Step up as a chapter lead, immersion coordinator, or mentor—passing the mic to the next cohort of students across India.</p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Final CTA Band -->
+        <div class="cta-band reveal">
+          <div>
+            <span class="eyebrow">Ready to Take the Mic?</span>
+            <h2>Bring InteractUp to your voice, campus, or brand.</h2>
+            <p>Whether you’re a student fighting stage fear, a dean upgrading placements, or a brand hunting bold Gen-Z builders—let’s talk.</p>
+          </div>
+          <div class="cta-band-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-open-connect="student">Join Free Today</button>
+            <button type="button" class="btn btn-outline btn-lg" data-open-connect="brand">Partner With Us</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">Interact<span class="accent-text">Up</span></span>
+        <p>Reimagined digital identity for the InteractUp National Hackathon (Round 1). Original ecosystem inspiration: <a href="https://www.interactup.in" target="_blank" rel="noopener noreferrer">www.interactup.in</a>.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#audiences">Audience Lenses</a></li>
+            <li><a href="#speaker-booth">30s Speaker Booth</a></li>
+            <li><a href="#programs">Flagship Programs</a></li>
+            <li><a href="#network">Campus Network</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Get Involved</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-open-connect="student">Students &amp; Pros</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-connect="college">Launch Chapter</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-connect="brand">Brand Partnerships</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-connect="community">Connect Circles</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 InteractUp Redesign Prototype · Built for InteractUp National Hackathon Round 1</span>
+      <span class="mono-label">Zero-Build · Accessible · Client-Side Interactive</span>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL DIALOG: Connect / Join / Partner -->
+  <dialog id="connectDialog" closedby="any" aria-labelledby="connectDialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <span class="mono-label" id="dialogEyebrow">GET INVOLVED</span>
+          <h1 id="connectDialogTitle">Step onto the InteractUp Stage</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="cancel" class="dialog-close" aria-label="Close dialog">✕</button>
+        </form>
+      </div>
+
+      <form id="connectForm" class="connect-form">
+        <div class="form-row">
+          <label for="connectRole">I am joining as a</label>
+          <select id="connectRole" name="role" required>
+            <option value="student">Student / Young Professional</option>
+            <option value="college">College / Educational Institution</option>
+            <option value="brand">Company / Brand / Partner</option>
+            <option value="community">Community Lead / Founder</option>
+          </select>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="connectName">Full name</label>
+            <input id="connectName" name="name" type="text" required autocomplete="name" placeholder="e.g. Aarav Sharma" autofocus>
+          </div>
+          <div class="form-row">
+            <label for="connectEmail">Email address</label>
+            <input id="connectEmail" name="email" type="email" required autocomplete="email" placeholder="you@campus.edu">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="connectOrg">College, Company, or City Hub</label>
+          <input id="connectOrg" name="org" type="text" required placeholder="e.g. New Delhi NCR / Your College">
+        </div>
+
+        <div class="form-row">
+          <label for="connectGoal">What would you love to build or experience?</label>
+          <textarea id="connectGoal" name="goal" rows="3" placeholder="Public speaking batch, campus chapter, STRAT-X sponsorship, or Connect Circle..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Send Request (Instant Demo)</button>
+          <button type="button" class="btn btn-ghost" id="dialogCancelBtn">Cancel</button>
+        </div>
+        <p class="form-note">Client-side hackathon prototype: submissions save locally in your browser so you can test the flow safely with no backend.</p>
+      </form>
+
+      <div id="connectSuccess" class="connect-success" hidden>
+        <div class="success-badge" aria-hidden="true">✓</div>
+        <h2>You’re on the list!</h2>
+        <p id="connectSuccessMsg">We’ve logged your demo request locally.</p>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="successDoneBtn">Back to Experience</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL DIALOG: Judge Quick Tour -->
+  <dialog id="tourDialog" closedby="any" aria-labelledby="tourDialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <span class="mono-label">ROUND 1 JUDGE GUIDE</span>
+          <h1 id="tourDialogTitle">What to explore in 60 seconds</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="cancel" class="dialog-close" aria-label="Close judge guide">✕</button>
+        </form>
+      </div>
+      <ol class="tour-list">
+        <li>
+          <strong>1. Dynamic Audience Lens (Hero &amp; Tabs)</strong>
+          <p>Switch between Students, Colleges, Brands, and Founders—watch the hero headline, stats, and value propositions adapt live.</p>
+          <a href="#audiences" class="btn-link tour-jump">Jump to Audiences →</a>
+        </li>
+        <li>
+          <strong>2. Live 30-Second Speaker Booth</strong>
+          <p>Speak with your mic (Web Speech API) or click <em>Run Sample Pitch</em> for instant WPM pacing, filler-word highlighting, and clarity scoring.</p>
+          <a href="#speaker-booth" class="btn-link tour-jump">Jump to Speaker Booth →</a>
+        </li>
+        <li>
+          <strong>3. Filterable Flagships &amp; India Hub Map</strong>
+          <p>Filter STRAT-X, New Delhi Immersion, Connect Circles &amp; Nexus, then click any city pin across our 45+ campus network map.</p>
+          <a href="#network" class="btn-link tour-jump">Jump to Campus Map →</a>
+        </li>
+        <li>
+          <strong>4. Zero-Build Accessibility &amp; Motion</strong>
+          <p>Includes native <code>&lt;dialog&gt;</code>, pauseable 3D-depth canvas animation, CSS scroll-driven reveals, and <code>prefers-reduced-motion</code> respect.</p>
+        </li>
+      </ol>
+      <form method="dialog" class="form-actions">
+        <button type="submit" value="close" class="btn btn-primary" autofocus>Start Exploring</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
